@@ -1,0 +1,444 @@
+/*
+ * ------------------------------------------------------------------------
+ * UBAC SERIAL NUMBERS — THE PACKING SCREEN
+ * ------------------------------------------------------------------------
+ *
+ * Not an admin screen, and styled on its own terms. It prints its own
+ * document and loads no other stylesheet — not the theme's, not WordPress's —
+ * so there is nothing here to override and nothing that can override it.
+ *
+ * It therefore does not carry the shared `--ubac-admin-` token block, which
+ * exists so that several plugins' admin screens look like one family. There
+ * is no family here: this is the only page of its kind, and the values it
+ * needs are different ones. A bench tablet is read at arm's length, under
+ * workshop lighting, by somebody holding a part in one hand.
+ *
+ * The class prefix is `ubac-packing` rather than the plugin's full slug. It
+ * is read a hundred times in workshop.js, nothing else is loaded on the page
+ * to collide with it, and the admin screens keep the full prefix where
+ * collisions are real.
+ */
+
+:root {
+	--ubac-packing-bg: #10151a;
+	--ubac-packing-surface: #fff;
+	--ubac-packing-sunken: #f1f3f5;
+	--ubac-packing-border: #ced4da;
+	--ubac-packing-text: #10151a;
+	--ubac-packing-text-muted: #596270;
+	--ubac-packing-text-invert: #fff;
+	--ubac-packing-accent: #1d6fb8;
+	--ubac-packing-success: #0a7a33;
+	--ubac-packing-warning: #9a3412;
+	--ubac-packing-caution: #8a6100;
+
+	--ubac-packing-radius: 8px;
+	--ubac-packing-gap: 12px;
+	--ubac-packing-gap-lg: 20px;
+
+	/*
+	 * Nothing you tap is smaller than this. A mis-tap on a bench is a serial
+	 * number on the wrong line, which is a parcel that leaves wrong.
+	 */
+	--ubac-packing-touch: 52px;
+
+	--ubac-packing-transition: .15s ease;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+
+	:root {
+		--ubac-packing-transition: 0s;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body.ubac-packing {
+	background: var( --ubac-packing-sunken );
+	color: var( --ubac-packing-text );
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	/* Read at arm's length, so larger than a desktop screen would use. */
+	font-size: 18px;
+	line-height: 1.5;
+	margin: 0;
+	padding: 0;
+}
+
+.ubac-packing__noscript {
+	background: var( --ubac-packing-warning );
+	color: var( --ubac-packing-text-invert );
+	margin: 0;
+	padding: var( --ubac-packing-gap-lg );
+}
+
+.ubac-packing__root {
+	margin: 0 auto;
+	max-width: 900px;
+	padding: 0 var( --ubac-packing-gap ) var( --ubac-packing-gap-lg );
+}
+
+/* --- Header ------------------------------------------------------------ */
+
+.ubac-packing__header {
+	align-items: center;
+	background: var( --ubac-packing-bg );
+	color: var( --ubac-packing-text-invert );
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --ubac-packing-gap );
+	justify-content: space-between;
+	margin: 0 calc( var( --ubac-packing-gap ) * -1 ) var( --ubac-packing-gap-lg );
+	padding: var( --ubac-packing-gap ) var( --ubac-packing-gap-lg );
+}
+
+.ubac-packing__shop {
+	font-weight: 600;
+}
+
+.ubac-packing__header-actions {
+	align-items: center;
+	display: flex;
+	gap: var( --ubac-packing-gap );
+}
+
+.ubac-packing__station {
+	opacity: .85;
+}
+
+/* --- Messages ---------------------------------------------------------- */
+
+.ubac-packing__message {
+	align-items: center;
+	border-left: 6px solid var( --ubac-packing-text-muted );
+	border-radius: var( --ubac-packing-radius );
+	background: var( --ubac-packing-surface );
+	display: flex;
+	gap: var( --ubac-packing-gap );
+	justify-content: space-between;
+	margin-bottom: var( --ubac-packing-gap-lg );
+	padding: var( --ubac-packing-gap ) var( --ubac-packing-gap-lg );
+}
+
+/*
+ * A successful scan shows the serial number it just recorded, and nothing
+ * else: the person needs to read back what the shop heard, because a reader
+ * that dropped a character is the failure this screen cannot otherwise catch.
+ */
+.ubac-packing__message--success {
+	border-left-color: var( --ubac-packing-success );
+}
+
+.ubac-packing__message--warning {
+	border-left-color: var( --ubac-packing-caution );
+}
+
+.ubac-packing__message--error {
+	border-left-color: var( --ubac-packing-warning );
+}
+
+.ubac-packing__message--info {
+	border-left-color: var( --ubac-packing-accent );
+}
+
+.ubac-packing__message-text {
+	font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+	word-break: break-all;
+}
+
+.ubac-packing__message-close {
+	background: none;
+	border: 0;
+	color: var( --ubac-packing-text-muted );
+	cursor: pointer;
+	font-size: 28px;
+	line-height: 1;
+	min-height: var( --ubac-packing-touch );
+	min-width: var( --ubac-packing-touch );
+}
+
+/* --- Panels ------------------------------------------------------------ */
+
+.ubac-packing__panel {
+	background: var( --ubac-packing-surface );
+	border-radius: var( --ubac-packing-radius );
+	padding: var( --ubac-packing-gap-lg );
+}
+
+.ubac-packing__bar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --ubac-packing-gap );
+	justify-content: space-between;
+	margin-bottom: var( --ubac-packing-gap-lg );
+}
+
+.ubac-packing__title {
+	font-size: 1.3em;
+	margin: 0;
+}
+
+.ubac-packing__search {
+	display: flex;
+	gap: var( --ubac-packing-gap );
+}
+
+.ubac-packing__empty {
+	color: var( --ubac-packing-text-muted );
+	margin: 0;
+	padding: var( --ubac-packing-gap-lg ) 0;
+	text-align: center;
+}
+
+/* --- Fields and buttons ------------------------------------------------ */
+
+.ubac-packing__label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: var( --ubac-packing-gap );
+}
+
+.ubac-packing__field {
+	background: var( --ubac-packing-surface );
+	border: 2px solid var( --ubac-packing-border );
+	border-radius: var( --ubac-packing-radius );
+	display: block;
+	font: inherit;
+	margin-top: 4px;
+	min-height: var( --ubac-packing-touch );
+	padding: 0 var( --ubac-packing-gap );
+	width: 100%;
+}
+
+/*
+ * The scan field. Bigger than everything else on the screen, in a monospaced
+ * face, and in capitals: a serial number read back at a glance is how a
+ * mis-scan is caught before the parcel is taped shut.
+ */
+.ubac-packing__field--scan {
+	font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+	font-size: 1.4em;
+	letter-spacing: .04em;
+	min-height: calc( var( --ubac-packing-touch ) * 1.3 );
+	text-transform: uppercase;
+}
+
+/*
+ * The capitals are for the value, not for the instruction. Without this the
+ * placeholder is shouted — "SCAN OR TYPE A SERIAL NUMBER", in capitals, across
+ * the widest field on the screen — which a screenshot showed and no rule
+ * could.
+ */
+.ubac-packing__field--scan::placeholder {
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.ubac-packing__button {
+	background: var( --ubac-packing-sunken );
+	border: 2px solid var( --ubac-packing-border );
+	border-radius: var( --ubac-packing-radius );
+	color: var( --ubac-packing-text );
+	cursor: pointer;
+	font: inherit;
+	font-weight: 600;
+	min-height: var( --ubac-packing-touch );
+	padding: 0 var( --ubac-packing-gap-lg );
+	transition: background var( --ubac-packing-transition );
+	width: 100%;
+}
+
+.ubac-packing__button--quiet {
+	width: auto;
+}
+
+.ubac-packing__button--primary {
+	background: var( --ubac-packing-accent );
+	border-color: var( --ubac-packing-accent );
+	color: var( --ubac-packing-text-invert );
+}
+
+.ubac-packing__button.is-selected {
+	background: var( --ubac-packing-accent );
+	border-color: var( --ubac-packing-accent );
+	color: var( --ubac-packing-text-invert );
+}
+
+.ubac-packing__button[disabled] {
+	cursor: default;
+	opacity: .6;
+}
+
+.ubac-packing__signin .ubac-packing__label {
+	margin-bottom: var( --ubac-packing-gap-lg );
+}
+
+/* --- The queue --------------------------------------------------------- */
+
+.ubac-packing__queue {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ubac-packing__queue-item + .ubac-packing__queue-item {
+	margin-top: var( --ubac-packing-gap );
+}
+
+.ubac-packing__order {
+	align-items: center;
+	background: var( --ubac-packing-sunken );
+	border: 2px solid var( --ubac-packing-border );
+	border-radius: var( --ubac-packing-radius );
+	cursor: pointer;
+	display: flex;
+	flex-wrap: wrap;
+	font: inherit;
+	gap: var( --ubac-packing-gap );
+	min-height: var( --ubac-packing-touch );
+	padding: var( --ubac-packing-gap );
+	text-align: left;
+	width: 100%;
+}
+
+.ubac-packing__order-number {
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+}
+
+.ubac-packing__order-customer {
+	flex: 1;
+}
+
+.ubac-packing__badge {
+	background: var( --ubac-packing-surface );
+	border: 1px solid var( --ubac-packing-border );
+	border-radius: 999px;
+	font-size: .85em;
+	font-variant-numeric: tabular-nums;
+	padding: 2px 12px;
+	white-space: nowrap;
+}
+
+.ubac-packing__badge--ready {
+	background: var( --ubac-packing-success );
+	border-color: var( --ubac-packing-success );
+	color: var( --ubac-packing-text-invert );
+}
+
+/* --- An order's lines -------------------------------------------------- */
+
+.ubac-packing__line {
+	border-top: 1px solid var( --ubac-packing-border );
+	padding: var( --ubac-packing-gap ) 0;
+}
+
+.ubac-packing__line-head {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --ubac-packing-gap );
+}
+
+.ubac-packing__line-name {
+	flex: 1;
+	font-weight: 600;
+	min-width: 12em;
+}
+
+.ubac-packing__serials {
+	list-style: none;
+	margin: var( --ubac-packing-gap ) 0 0;
+	padding: 0;
+}
+
+.ubac-packing__serial {
+	align-items: center;
+	background: var( --ubac-packing-sunken );
+	border-radius: var( --ubac-packing-radius );
+	display: flex;
+	gap: var( --ubac-packing-gap );
+	justify-content: space-between;
+	margin-bottom: 6px;
+	padding: 6px var( --ubac-packing-gap );
+}
+
+.ubac-packing__serial-value {
+	font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+	word-break: break-all;
+}
+
+.ubac-packing__remove {
+	background: none;
+	border: 0;
+	color: var( --ubac-packing-warning );
+	cursor: pointer;
+	font: inherit;
+	min-height: var( --ubac-packing-touch );
+	padding: 0 var( --ubac-packing-gap );
+	text-decoration: underline;
+}
+
+/* --- Scanning and shipping --------------------------------------------- */
+
+.ubac-packing__scanbox,
+.ubac-packing__shipbox {
+	border-top: 2px solid var( --ubac-packing-border );
+	margin-top: var( --ubac-packing-gap-lg );
+	padding-top: var( --ubac-packing-gap-lg );
+}
+
+.ubac-packing__scanning,
+.ubac-packing__ready {
+	color: var( --ubac-packing-text-muted );
+	margin: 0 0 var( --ubac-packing-gap );
+}
+
+.ubac-packing__ready {
+	color: var( --ubac-packing-success );
+	font-weight: 600;
+}
+
+.ubac-packing__shipbox .ubac-packing__label {
+	margin-bottom: var( --ubac-packing-gap );
+}
+
+/* The parcel's own measurements: one weight, then three sides side by side. */
+
+.ubac-packing__parcel {
+	border: 0;
+	margin: 0 0 var( --ubac-packing-gap );
+	padding: 0;
+}
+
+.ubac-packing__parcel legend {
+	padding: 0;
+}
+
+.ubac-packing__sublabel {
+	display: block;
+	margin-bottom: var( --ubac-packing-gap );
+}
+
+.ubac-packing__sides {
+	display: grid;
+	gap: var( --ubac-packing-gap );
+	grid-template-columns: repeat( 3, 1fr );
+}
+
+/* --- Focus ------------------------------------------------------------- */
+
+/*
+ * The same ring on :focus as on :focus-visible. Relying on :focus-visible
+ * alone leaves no ring at all in browsers that do not have it yet — and this
+ * screen is driven almost entirely from the keyboard, because a barcode
+ * reader is a keyboard.
+ */
+.ubac-packing :is( a, button, input ):focus,
+.ubac-packing :is( a, button, input ):focus-visible {
+	outline: 3px solid var( --ubac-packing-accent );
+	outline-offset: 2px;
+}
